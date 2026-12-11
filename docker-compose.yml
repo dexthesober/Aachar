@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rana_user
+      POSTGRES_PASSWORD: rana_dev_password
+      POSTGRES_DB: rana_aachar
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U rana_user -d rana_aachar']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env.example
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DATABASE_URL: postgres://rana_user:rana_dev_password@postgres:5432/rana_aachar
+      APP_URL: http://localhost:3000
+
+volumes:
+  pgdata:

@@ -1,0 +1,6 @@
+{
+  "name": "Rana Aachar",
+  "description": "Authentic homemade Indian pickles, chutneys, murabbas, and festive gift hampers crafted with sun-cured spices and cold-pressed mustard oil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
